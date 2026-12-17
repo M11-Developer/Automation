@@ -39,15 +39,11 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Run tests
         run: npm test
-      - name: Install AppImage runtime dependency
+      - name: Build Linux Debian package
         if: matrix.platform == 'linux'
-        run: sudo apt-get update && sudo apt-get install -y libfuse2t64
-      - name: Build Linux installers
-        if: matrix.platform == 'linux'
-        run: npm run package:linux
+        run: npm run build && electron-builder --linux deb --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-          APPIMAGE_EXTRACT_AND_RUN: '1'
       - name: Build Windows installers
         if: matrix.platform == 'windows'
         run: npm run package:windows
@@ -58,8 +54,8 @@ jobs:
         run: |
           mkdir -p upload
           if [[ '${{ matrix.platform }}' == 'linux' ]]; then
-            files=(release/*.AppImage release/*.deb)
-            ((${#files[@]} >= 2)) || { echo 'Expected both AppImage and deb installers.' >&2; exit 1; }
+            files=(release/*.deb)
+            ((${#files[@]} >= 1)) || { echo 'Expected the Linux Debian package.' >&2; exit 1; }
           else
             files=(release/*.exe)
             ((${#files[@]} >= 2)) || { echo 'Expected NSIS setup and portable Windows executables.' >&2; exit 1; }

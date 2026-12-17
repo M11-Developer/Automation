@@ -16,8 +16,9 @@
 
 - **Windows x64 — مُثبّت:** `M11-Automate-1.0.0-x64-setup.exe`
 - **Windows x64 — نسخة محمولة:** `M11-Automate-1.0.0-x64-portable.exe`
-- **Linux x64 — AppImage:** `M11-Automate-1.0.0-x64.AppImage`
 - **Linux x64 — Debian/Ubuntu:** `M11-Automate-1.0.0-x64.deb`
+
+لم يُضمّن AppImage في هذا الإصدار؛ يتوفر ملف Debian/Ubuntu للحزمة على Linux.
 
 تظهر الملفات الفعلية وأحجامها ضمن أصول التنزيل أدناه، مع `SHA256SUMS.txt` للتحقق من سلامتها. حزم Windows غير موقّعة رقمياً؛ قد يعرض Windows SmartScreen تحذيراً قبل التشغيل. لا توجد حزمة macOS في هذا الإصدار.
 
