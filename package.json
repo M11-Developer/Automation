@@ -1,0 +1,94 @@
+{
+  "name": "m11-automate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "author": "M-Eleven (Mohamed El-Sayed Abdelfatah)",
+  "description": "Local-first automation studio for Windows and Linux",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "dev:desktop": "concurrently -k \"vite --host 0.0.0.0\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "package:linux": "npm run build && electron-builder --linux deb --publish never",
+    "package:windows": "npm run build && node scripts/patch-electron-winstaller-temp.cjs && electron-builder --win nsis portable --publish never",
+    "test": "node --test electron/automation-engine.test.cjs electron/communication-actions.test.cjs && vitest run",
+    "test:ui": "vitest run",
+    "postinstall": "node scripts/patch-electron-winstaller-temp.cjs"
+  },
+  "build": {
+    "appId": "dev.m11.automate",
+    "productName": "M11 Automate",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "LICENSE",
+      "NOTICE.md",
+      "THIRD_PARTY_LICENSES/**/*"
+    ],
+    "asar": true,
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "Utility",
+      "maintainer": "M-Eleven (Mohamed El-Sayed Abdelfatah)",
+      "artifactName": "M11-Automate-${version}-${arch}.${ext}"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "M11-Automate-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "artifactName": "M11-Automate-${version}-${arch}-setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "M11-Automate-${version}-${arch}-portable.${ext}"
+    }
+  },
+  "dependencies": {
+    "@fontsource-variable/alexandria": "^5.3.1",
+    "lucide-react": "^1.93.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.8.0",
+    "electron-builder": "^26.18.0",
+    "jsdom": "^31.3.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "wait-on": "^9.5.1"
+  },
+  "overrides": {
+    "@electron/asar": "^4.3.4",
+    "glob": "^14.0.9",
+    "minimatch": "^11.0.13",
+    "rimraf": "^6.1.5",
+    "temp@0.9.4": {
+      "rimraf": "^4.4.1"
+    },
+    "semver": "^7.8.6",
+    "tar": "^8.1.9"
+  }
+}

@@ -1,0 +1,177 @@
+name: Build and publish release
+
+on:
+  push:
+    branches:
+      - '**'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release tag (must match package.json version, for example v1.0.0)
+        required: true
+        default: v1.0.0
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'release:') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            runner: ubuntu-24.04
+          - platform: windows
+            runner: windows-latest
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Check out release source
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run tests
+        run: npm test
+      - name: Build Linux Debian package
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: |
+          set +e
+          log="$RUNNER_TEMP/linux-package-build.log"
+          stage='application build'
+          npm run build 2>&1 | tee "$log"
+          status=${PIPESTATUS[0]}
+          if (( status == 0 )); then
+            stage='Debian package build'
+            DEBUG=electron-builder ./node_modules/.bin/electron-builder --linux deb --publish never 2>&1 | tee -a "$log"
+            status=${PIPESTATUS[0]}
+          fi
+          if (( status != 0 )); then
+            echo "::error title=Linux packaging stage and exit code::$stage failed with exit code $status"
+            if [[ "$stage" == 'Debian package build' ]]; then
+              shopt -s nullglob
+              deb_files=(release/*.deb)
+              if ((${#deb_files[@]} == 0)); then
+                echo 'No Debian package was produced.' >> "$log"
+              else
+                for deb in "${deb_files[@]}"; do
+                  if dpkg-deb --info "$deb" > "$RUNNER_TEMP/deb-info.txt" 2>&1; then
+                    printf 'Valid Debian package: %s (%s bytes).\n' "$deb" "$(stat -c '%s' "$deb")" >> "$log"
+                  else
+                    printf 'Invalid Debian package: %s.\n' "$deb" >> "$log"
+                    cat "$RUNNER_TEMP/deb-info.txt" >> "$log"
+                  fi
+                done
+              fi
+            fi
+            while IFS= read -r line; do
+              line=${line//%/%25}
+              line=${line//$'\r'/%0D}
+              echo "::error title=Linux package failure log::$line"
+            done < <(tail -n 50 "$log")
+            exit "$status"
+          fi
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Upload Linux packaging diagnostics
+        if: failure() && matrix.platform == 'linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: m11-linux-build-diagnostics-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/linux-package-build.log
+            release/*.deb
+          if-no-files-found: ignore
+          retention-days: 3
+      - name: Build Windows installers
+        if: matrix.platform == 'windows'
+        run: npm run package:windows
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Verify and collect installers
+        shell: bash
+        run: |
+          mkdir -p upload
+          if [[ '${{ matrix.platform }}' == 'linux' ]]; then
+            files=(release/*.deb)
+            ((${#files[@]} >= 1)) || { echo 'Expected the Linux Debian package.' >&2; exit 1; }
+          else
+            files=(release/*.exe)
+            ((${#files[@]} >= 2)) || { echo 'Expected NSIS setup and portable Windows executables.' >&2; exit 1; }
+          fi
+          for file in "${files[@]}"; do
+            [[ -s "$file" ]] || { echo "Missing or empty installer: $file" >&2; exit 1; }
+            cp "$file" upload/
+          done
+          ls -lh upload
+      - name: Upload platform installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: m11-${{ matrix.platform }}-installers
+          path: upload/*
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'release:') }}
+    needs: package
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out release source
+        uses: actions/checkout@v5
+      - name: Download platform installers
+        uses: actions/download-artifact@v4
+        with:
+          pattern: m11-*-installers
+          path: release-assets
+          merge-multiple: true
+      - name: Assemble release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-assets
+          cp public/media/m11-automate-walkthrough-ar.mp4 release-assets/M11-Automate-Walkthrough-AR.mp4
+          cp public/media/m11-automate-walkthrough-ar.vtt release-assets/M11-Automate-Captions-AR.vtt
+          cp public/media/m11-automate-walkthrough-ar.txt release-assets/M11-Automate-Transcript-AR.txt
+          cp public/media/m11-automate-poster.png release-assets/M11-Automate-Poster.png
+          cp LICENSE NOTICE.md release-assets/
+          cp THIRD_PARTY_LICENSES/Alexandria-OFL-1.1.txt release-assets/
+          node --input-type=module <<'NODE'
+          import { readFile, readdir, stat, writeFile } from 'node:fs/promises';
+          import { join } from 'node:path';
+          const directory = 'release-assets';
+          const { version } = JSON.parse(await readFile('package.json', 'utf8'));
+          const files = (await readdir(directory)).sort();
+          const assets = await Promise.all(files.map(async (file) => ({ file, bytes: (await stat(join(directory, file))).size })));
+          await writeFile(join(directory, 'assets.json'), JSON.stringify({ version, assets }, null, 2) + '\n');
+          NODE
+          (
+            cd release-assets
+            sha256sum * | sort -k2 > SHA256SUMS.txt
+          )
+          [[ -s release-assets/M11-Automate-Walkthrough-AR.mp4 ]]
+          [[ -s release-assets/SHA256SUMS.txt ]]
+          ls -lh release-assets
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_TAG: ${{ inputs.release_tag || '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="$(node -p "require('./package.json').version")"
+          TAG="${INPUT_TAG:-v${VERSION}}"
+          [[ "$TAG" == "v${VERSION}" ]] || { echo "Release tag $TAG must match package version v${VERSION}." >&2; exit 1; }
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" release-assets/* --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "M11 Automate $TAG" --notes-file RELEASE_NOTES-v1.0.0.md
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "M11 Automate $TAG" --notes-file RELEASE_NOTES-v1.0.0.md release-assets/*
+          fi

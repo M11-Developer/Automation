@@ -1,0 +1,105 @@
+M11 PERSONAL & NON-COMMERCIAL ATTRIBUTION LICENSE (M11-PNCAL) 1.0
+
+Copyright (c) 2026 M-Eleven
+Mohamed El-Sayed Abdelfatah
+
+IMPORTANT
+This is a custom, restrictive license. It is not an open-source license and is
+not approved by the Open Source Initiative. It supplements, and does not replace,
+any rights that cannot lawfully be restricted in your jurisdiction. Obtain
+independent legal advice before relying on it or redistributing this software.
+
+1. DEFINITIONS
+
+"Software" means this project, M11 Automate, including its original source code,
+interface, documentation, artwork, and modifications derived from them. It does
+not include third-party components, which remain governed by their own licenses.
+
+"Commercial Use" means any use intended for or connected with commercial
+advantage or monetary compensation. Examples include selling, licensing for a
+fee, bundling in a paid product or service, paid consulting or support based on
+the Software, offering the Software as a paid or ad-supported hosted service,
+and use by or for a business in its commercial operations. A separate written
+license from the copyright holder is required for Commercial Use.
+
+"Attribution Notice" means the complete creator credit in section 5, together
+with the copyright and this license notice.
+
+2. PERMITTED USE
+
+Subject to every condition in this license, the copyright holder grants you a
+limited, worldwide, non-exclusive, non-transferable, revocable permission to
+use, reproduce, study, and modify the Software solely for personal, educational,
+research, or other non-commercial purposes. You may redistribute unmodified or
+modified copies of the source code only for those same non-commercial purposes
+and only if you comply with sections 3 and 4. This permission does not grant
+permission for Commercial Use.
+
+3. CONDITIONS FOR COPYING AND MODIFICATION
+
+When you copy, modify, or redistribute any part of the Software, you must:
+
+(a) retain this complete license, copyright notice, and Attribution Notice in
+every source copy and in documentation distributed with it;
+(b) keep the creator credit visible in any user-facing application, About/Credits
+screen, documentation, and other user-facing redistribution of a binary build;
+(c) never remove, obscure, replace, or misrepresent the name M-Eleven or the
+creator's identity and credits; additional contributors may be added, but the
+original creator credit must remain;
+(d) clearly identify modified copies as modified, describe the changes, and not
+suggest that M-Eleven authored or endorses those changes; and
+(e) ensure recipients receive this license and are informed that their use is
+limited to the same non-commercial terms.
+
+4. RESTRICTIONS
+
+You may not, without a separate written license from the copyright holder:
+
+(a) make any Commercial Use of the Software;
+(b) remove, disable, hide, or circumvent the required attribution;
+(c) sublicense the Software under terms that grant rights broader than this
+license; or
+(d) use the name, marks, or identity of M-Eleven to imply endorsement.
+
+All rights not expressly granted are reserved. This license does not grant any
+patent, trademark, or other rights beyond the limited copyright permission in
+section 2.
+
+5. REQUIRED ATTRIBUTION
+
+All Credits go to: M-Eleven
+Mohamed El-Sayed Abdelfatah
+Portfolio: https://m11.runs-on.dev
+YouTube: https://www.youtube.com/@M11-Dev
+GitHub: https://github.com/M11-Developer
+Mail: ma7292537@gmail.com
+TikTok: https://www.tiktok.com/@m11_dev
+WhatsApp: https://wa.me/m11dev
+Donate / Vodafone Cash: 01027653109
+
+The Attribution Notice must remain substantially complete and legible. Keep the
+links and donation line when redistributing this project or a derivative.
+
+6. THIRD-PARTY COMPONENTS
+
+Third-party dependencies and assets are not relicensed by this document. Their
+respective copyright and license terms apply. Review the package manifests and
+upstream notices before redistributing a build.
+
+7. DISCLAIMER
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, TITLE, OR NON-INFRINGEMENT. TO THE MAXIMUM EXTENT
+PERMITTED BY LAW, THE COPYRIGHT HOLDER SHALL NOT BE LIABLE FOR ANY CLAIM,
+DAMAGES, OR OTHER LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE
+SOFTWARE OR ITS USE. You are responsible for reviewing automation steps and
+backing up your data before running them. Some actions can execute local commands
+or modify files after explicit user confirmation.
+
+8. TERMINATION
+
+The permission granted by this license terminates automatically if you fail to
+comply with its terms. Upon termination, stop using and distributing the
+Software and destroy copies under your control, except where applicable law
+requires otherwise.
