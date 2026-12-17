@@ -29,9 +29,9 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - name: Check out release source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -39,11 +39,15 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Run tests
         run: npm test
+      - name: Install AppImage runtime dependency
+        if: matrix.platform == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y libfuse2t64
       - name: Build Linux installers
         if: matrix.platform == 'linux'
         run: npm run package:linux
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+          APPIMAGE_EXTRACT_AND_RUN: '1'
       - name: Build Windows installers
         if: matrix.platform == 'windows'
         run: npm run package:windows
@@ -79,7 +83,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out release source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
       - name: Download platform installers
         uses: actions/download-artifact@v4
         with:
