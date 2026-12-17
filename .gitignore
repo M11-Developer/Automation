@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+out/
+coverage/
+artifacts/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
