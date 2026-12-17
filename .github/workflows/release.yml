@@ -41,7 +41,24 @@ jobs:
         run: npm test
       - name: Build Linux Debian package
         if: matrix.platform == 'linux'
-        run: npm run build && npm exec -- electron-builder --linux deb --publish never
+        shell: bash
+        run: |
+          set +e
+          log="$RUNNER_TEMP/linux-package-build.log"
+          npm run build 2>&1 | tee "$log"
+          status=${PIPESTATUS[0]}
+          if (( status == 0 )); then
+            npm exec -- electron-builder --linux deb --publish never 2>&1 | tee -a "$log"
+            status=${PIPESTATUS[0]}
+          fi
+          if (( status != 0 )); then
+            while IFS= read -r line; do
+              line=${line//%/%25}
+              line=${line//$'\r'/%0D}
+              echo "::error title=Linux package failure log::$line"
+            done < <(tail -n 50 "$log")
+            exit "$status"
+          fi
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - name: Build Windows installers
