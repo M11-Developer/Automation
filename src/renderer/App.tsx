@@ -624,7 +624,7 @@ function WalkthroughPage() {
   };
 
   return <div className="content-page walkthrough-page">
-    <PageHeading eyebrow="دليل مرئي باللغة العربية" title="تعرّف على M11 Automate" description="جولة عملية بصوت عربي وترجمة مرافقة، من أول قالب وحتى التشغيل الآمن." action={<div className="walkthrough-heading-actions"><a className="button-primary" href="./media/m11-automate-walkthrough-ar.mp4" download="M11-Automate-Walkthrough-AR.mp4"><Download size={16} /> تنزيل الفيديو</a><button className="button-outline" onClick={() => void bridge.openExternal('https://github.com/M11-Developer/Automation/releases/latest')}><ExternalLink size={15} /> صفحة الإصدار والتنزيلات</button></div>} />
+    <PageHeading eyebrow="دليل مرئي باللغة العربية" title="تعرّف على M11 Automate" description="جولة عملية بصوت عربي وترجمة مرافقة، من أول قالب وحتى التشغيل الآمن." action={<div className="walkthrough-heading-actions"><a className="button-primary" href="./media/m11-automate-walkthrough-ar.mp4" download="M11-Automate-Walkthrough-AR.mp4"><Download size={16} /> تنزيل الفيديو</a><button className="button-outline" onClick={() => void bridge.openExternal('https://github.com/M11-Developer/M11-Automated/releases/latest')}><ExternalLink size={15} /> صفحة الإصدار والتنزيلات</button></div>} />
     <section className="walkthrough-player-card panel" aria-label="فيديو شرح التطبيق">
       <div className="walkthrough-video-frame">
         <video ref={player} controls playsInline preload="metadata" poster="./media/m11-automate-poster.png" aria-label="مشغل فيديو الشرح العربي">

@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Release tag (must match package.json version, for example v1.0.0)
+        description: Release tag (must match package.json version, for example v1.0.1)
         required: true
-        default: v1.0.0
+        default: v1.0.1
         type: string
 
 permissions:
@@ -168,10 +168,12 @@ jobs:
           set -euo pipefail
           VERSION="$(node -p "require('./package.json').version")"
           TAG="${INPUT_TAG:-v${VERSION}}"
+          NOTES_FILE="RELEASE_NOTES-v${VERSION}.md"
           [[ "$TAG" == "v${VERSION}" ]] || { echo "Release tag $TAG must match package version v${VERSION}." >&2; exit 1; }
+          [[ -s "$NOTES_FILE" ]] || { echo "Missing release notes: $NOTES_FILE" >&2; exit 1; }
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" release-assets/* --clobber
-            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "M11 Automate $TAG" --notes-file RELEASE_NOTES-v1.0.0.md
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --title "M11 Automate $TAG" --notes-file "$NOTES_FILE"
           else
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "M11 Automate $TAG" --notes-file RELEASE_NOTES-v1.0.0.md release-assets/*
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "M11 Automate $TAG" --notes-file "$NOTES_FILE" release-assets/*
           fi

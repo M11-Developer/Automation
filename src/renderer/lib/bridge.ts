@@ -10,7 +10,7 @@ function createBrowserBridge(): M11Bridge {
   return {
     desktop: false,
     platform: 'browser-preview',
-    appVersion: '1.0.0',
+    appVersion: '1.0.1',
     onRunProgress(callback) { progressHandler = callback; return () => { if (progressHandler === callback) progressHandler = undefined; }; },
     async runWorkflow(workflow: AutomationWorkflow): Promise<RunLog> {
       const start = Date.now();
@@ -30,7 +30,7 @@ function createBrowserBridge(): M11Bridge {
       return { id: makeId('run'), workflowId: workflow.id, workflowName: workflow.name, status: 'preview', startedAt: new Date(start).toISOString(), finishedAt, durationMs: Date.now() - start, summary: 'اكتملت المعاينة داخل المتصفح؛ لم تُنفّذ أي تغييرات على الجهاز.', events };
     },
     async openExternal(url: string) { window.open(url, '_blank', 'noopener,noreferrer'); },
-    async getSystemInfo(): Promise<SystemInfo> { return { platform: navigator.platform || 'browser', release: 'Preview', arch: 'browser', homePath: 'غير متاح في المتصفح', appVersion: '1.0.0', desktop: false }; },
+    async getSystemInfo(): Promise<SystemInfo> { return { platform: navigator.platform || 'browser', release: 'Preview', arch: 'browser', homePath: 'غير متاح في المتصفح', appVersion: '1.0.1', desktop: false }; },
     async showNotification(title: string, body: string) {
       if ('Notification' in window && Notification.permission === 'granted') new Notification(title, { body });
     },

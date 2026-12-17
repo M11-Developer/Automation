@@ -69,10 +69,10 @@ npm run package:windows  # NSIS installer ونسخة portable
 
 ## فيديو الشرح العربي
 
-يتضمن التطبيق جولة حقيقية مسجلة داخل الواجهة، بتعليق عربي وترجمة مدمجة وفصول زمنية. يمكن فتحها من **فيديو الشرح** داخل التطبيق، أو من [صفحة الإصدار والتنزيلات](https://github.com/M11-Developer/Automation/releases/latest).
+يتضمن التطبيق جولة حقيقية مسجلة داخل الواجهة، بتعليق عربي وترجمة مدمجة وفصول زمنية. يمكن فتحها من **فيديو الشرح** داخل التطبيق، أو من [صفحة الإصدار والتنزيلات](https://github.com/M11-Developer/M11-Automated/releases/latest).
 
-- [مشاهدة الفيديو داخل GitHub](https://github.com/M11-Developer/Automation/blob/v1.0.0/public/media/m11-automate-walkthrough-ar.mp4)
-- تنزيل ملف الفيديو والترجمة والنص من أصول إصدار [v1.0.0](https://github.com/M11-Developer/Automation/releases/tag/v1.0.0).
+- [مشاهدة الفيديو داخل GitHub](https://github.com/M11-Developer/M11-Automated/blob/v1.0.1/public/media/m11-automate-walkthrough-ar.mp4)
+- تنزيل ملف الفيديو والترجمة والنص من أصول إصدار [v1.0.1](https://github.com/M11-Developer/M11-Automated/releases/tag/v1.0.1).
 
 ## الأمان والاستخدام
 
