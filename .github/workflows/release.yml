@@ -55,6 +55,22 @@ jobs:
           fi
           if (( status != 0 )); then
             echo "::error title=Linux packaging stage and exit code::$stage failed with exit code $status"
+            if [[ "$stage" == 'Debian package build' ]]; then
+              shopt -s nullglob
+              deb_files=(release/*.deb)
+              if ((${#deb_files[@]} == 0)); then
+                echo 'No Debian package was produced.' >> "$log"
+              else
+                for deb in "${deb_files[@]}"; do
+                  if dpkg-deb --info "$deb" > "$RUNNER_TEMP/deb-info.txt" 2>&1; then
+                    printf 'Valid Debian package: %s (%s bytes).\n' "$deb" "$(stat -c '%s' "$deb")" >> "$log"
+                  else
+                    printf 'Invalid Debian package: %s.\n' "$deb" >> "$log"
+                    cat "$RUNNER_TEMP/deb-info.txt" >> "$log"
+                  fi
+                done
+              fi
+            fi
             while IFS= read -r line; do
               line=${line//%/%25}
               line=${line//$'\r'/%0D}
@@ -69,7 +85,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: m11-linux-build-diagnostics-${{ github.run_id }}
-          path: ${{ runner.temp }}/linux-package-build.log
+          path: |
+            ${{ runner.temp }}/linux-package-build.log
+            release/*.deb
           if-no-files-found: ignore
           retention-days: 3
       - name: Build Windows installers
