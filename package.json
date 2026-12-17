@@ -11,7 +11,7 @@
     "dev:desktop": "concurrently -k \"vite --host 0.0.0.0\" \"wait-on http://localhost:5173 && electron .\"",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "package:linux": "npm run build && electron-builder --linux AppImage deb --publish never",
+    "package:linux": "npm run build && electron-builder --linux deb --publish never",
     "package:windows": "npm run build && node scripts/patch-electron-winstaller-temp.cjs && electron-builder --win nsis portable --publish never",
     "test": "node --test electron/automation-engine.test.cjs electron/communication-actions.test.cjs && vitest run",
     "test:ui": "vitest run",
@@ -34,10 +34,10 @@
     "asar": true,
     "linux": {
       "target": [
-        "AppImage",
         "deb"
       ],
       "category": "Utility",
+      "maintainer": "M-Eleven (Mohamed El-Sayed Abdelfatah)",
       "artifactName": "M11-Automate-${version}-${arch}.${ext}"
     },
     "win": {
