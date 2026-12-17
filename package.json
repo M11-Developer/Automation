@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "dev:desktop": "concurrently -k \"vite --host 0.0.0.0\" \"wait-on http://localhost:5173 && electron .\"",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/verify-renderer-assets.cjs",
     "preview": "vite preview --host 0.0.0.0",
     "package:linux": "npm run build && electron-builder --linux deb --publish never",
     "package:windows": "npm run build && node scripts/patch-electron-winstaller-temp.cjs && electron-builder --win nsis portable --publish never",
