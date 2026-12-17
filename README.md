@@ -61,7 +61,7 @@ npm run build
 نفّذ البناء على النظام الذي تريد توزيعه عليه، أو جهّز أدوات البناء المتقاطعة المناسبة لنظامك:
 
 ```bash
-npm run package:linux    # AppImage و deb
+npm run package:linux    # حزمة Debian/Ubuntu (.deb) فقط
 npm run package:windows  # NSIS installer ونسخة portable
 ```
 

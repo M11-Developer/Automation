@@ -16,7 +16,7 @@
 
 - **Windows x64 — مُثبّت:** `M11-Automate-1.0.0-x64-setup.exe`
 - **Windows x64 — نسخة محمولة:** `M11-Automate-1.0.0-x64-portable.exe`
-- **Linux x64 — Debian/Ubuntu:** `M11-Automate-1.0.0-x64.deb`
+- **Linux x86_64 — Debian/Ubuntu:** `M11-Automate-1.0.0-amd64.deb`
 
 لم يُضمّن AppImage في هذا الإصدار؛ يتوفر ملف Debian/Ubuntu للحزمة على Linux.
 
