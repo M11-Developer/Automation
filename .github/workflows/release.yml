@@ -16,6 +16,31 @@ permissions:
   contents: write
 
 jobs:
+  verify-linux:
+    if: ${{ github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'release:') }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run tests
+        run: npm test
+      - name: Build Linux Debian package
+        run: npm run package:linux
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Smoke test packaged Linux app
+        shell: bash
+        run: bash scripts/smoke-test-linux-package.sh "$(find release -maxdepth 1 -type f -name '*.deb' -print -quit)"
+
   package:
     if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'release:') }}
     strategy:
@@ -80,6 +105,10 @@ jobs:
           fi
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Smoke test the packaged Linux app
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: bash scripts/smoke-test-linux-package.sh "$(find release -maxdepth 1 -type f -name '*.deb' -print -quit)"
       - name: Upload Linux packaging diagnostics
         if: failure() && matrix.platform == 'linux'
         uses: actions/upload-artifact@v4
