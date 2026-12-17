@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Release tag (must match package.json version, for example v1.0.1)
+        description: Release tag (must match package.json version, for example v1.0.0)
         required: true
-        default: v1.0.1
+        default: v1.0.0
         type: string
 
 permissions:
