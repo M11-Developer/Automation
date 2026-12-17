@@ -41,7 +41,7 @@ jobs:
         run: npm test
       - name: Build Linux Debian package
         if: matrix.platform == 'linux'
-        run: npm run build && electron-builder --linux deb --publish never
+        run: npm run build && npm exec -- electron-builder --linux deb --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - name: Build Windows installers
