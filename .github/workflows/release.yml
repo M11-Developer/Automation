@@ -50,7 +50,7 @@ jobs:
           status=${PIPESTATUS[0]}
           if (( status == 0 )); then
             stage='Debian package build'
-            npm exec -- electron-builder --linux deb --publish never 2>&1 | tee -a "$log"
+            DEBUG=electron-builder ./node_modules/.bin/electron-builder --linux deb --publish never 2>&1 | tee -a "$log"
             status=${PIPESTATUS[0]}
           fi
           if (( status != 0 )); then
